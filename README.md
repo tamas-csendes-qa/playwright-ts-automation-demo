@@ -20,5 +20,5 @@ Az API tesztek a dummyjson.com nyilvános API-ján futnak:
 - Negatív tesztesetet a hibás bejelentkezési kísérletre
 
 A teszt futtatása:
-npm install
-npx playwright test
+- npm install
+- npx playwright test
