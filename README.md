@@ -13,12 +13,12 @@ helper-függvényekben élnek, a tesztek ezeket hívják.
 
 **Miért ez, és mikor:**
 
-| | Helper-alapú | Page Object Model |
-|---|---|---|
-| Kód mennyisége | Kevesebb boilerplate | Több osztály, több fájl |
-| Belépési korlát | Alacsony | Magasabb |
-| Skálázódás | Sok oldal esetén szétesik | Sok oldal esetén átlátható marad |
-| Alkalmas | Kis tesztkészlet, gyors prototípus | Nagy, hosszú életű suite |
+|                 | Helper-alapú                       | Page Object Model                |
+| --------------- | ---------------------------------- | -------------------------------- |
+| Kód mennyisége  | Kevesebb boilerplate               | Több osztály, több fájl          |
+| Belépési korlát | Alacsony                           | Magasabb                         |
+| Skálázódás      | Sok oldal esetén szétesik          | Sok oldal esetén átlátható marad |
+| Alkalmas        | Kis tesztkészlet, gyors prototípus | Nagy, hosszú életű suite         |
 
 ## Technológiák
 
@@ -56,3 +56,4 @@ npx playwright test
 
 # UI módban
 npx
+```
