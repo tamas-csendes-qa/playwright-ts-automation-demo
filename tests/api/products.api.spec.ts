@@ -1,36 +1,41 @@
 import { test, expect } from '@playwright/test';
 
-test('Search returns product with expected title', async ({ request }) => {
+const API_BASE_URL = 'https://dummyjson.com';
+
+type Product = {
+  id: number;
+  title: string;
+};
+
+test('Product search returns only products matching the search term', async ({ request }) => {
   const searchTerm = 'Essence Mascara Lash Princess';
 
-  const response = await request.get(`https://dummyjson.com/products/search?q=${searchTerm}`);
+  const response = await request.get(`${API_BASE_URL}/products/search`, {
+    params: { q: searchTerm },
+  });
 
   expect(response.status()).toBe(200);
 
   const body = await response.json();
+  const products: Product[] = body.products;
 
-  for (const product of body.products) {
+  expect(products.length).toBeGreaterThan(0);
+
+  for (const product of products) {
     expect(product.title).toContain(searchTerm);
   }
-
-  expect(body.products.some((p: { title: string }) => p.title.includes(searchTerm))).toBeTruthy();
-
-  const foundProduct = body.products.find((p: any) => p.title.includes(searchTerm));
-
-  expect(foundProduct).toBeDefined();
 });
 
-test('Create product', async ({ request }) => {
+test('New product can be created with the given title', async ({ request }) => {
   const uniqueTitle = `Test Product ${Date.now()}`;
-  const response = await request.post('https://dummyjson.com/products/add', {
-    data: {
-      title: uniqueTitle,
-    },
+
+  const response = await request.post(`${API_BASE_URL}/products/add`, {
+    data: { title: uniqueTitle },
   });
 
   expect(response.status()).toBe(201);
 
   const body = await response.json();
-
   expect(body.title).toBe(uniqueTitle);
+  expect(body.id).toBeDefined();
 });
